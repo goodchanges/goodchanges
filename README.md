@@ -13,6 +13,13 @@ Computer science student at Vellore Institute of Technology. I build AI agents a
 - [**Log Kya Kahenge?**](https://github.com/goodchanges/log-kya-kahenge): A browser game about dodging nosy relatives at an Indian wedding, with AI-written replies. [Play it](https://log-kya-kahenge-kappa.vercel.app)
 - [**Campaign Budget Agent**](https://github.com/goodchanges/hackerrank-orchestrate-december26): Recommends which ads to fund and when to hold money back. Placed 99th in HackerRank Orchestrate, December 2026.
 
+## Contributions
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-green.svg">
+  <img src="./profile-3d-contrib/profile-green-animate.svg" width="100%" alt="3D graph of my GitHub contributions over the past year, with my most used languages">
+</picture>
+
 ## Open source
 
 **Merged**
