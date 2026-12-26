@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 220" role="img" aria-labelledby="t"><title id="t">A phone plugged into the wall charts the week's electricity when the bulb goes out.</title><style>.off{animation:cut 9s steps(1) infinite}.lit{animation:lit 9s steps(1) infinite}@keyframes cut{0%{opacity:0}45%{opacity:1}48%{opacity:0}50%{opacity:1}82%,100%{opacity:0}}@keyframes lit{0%{opacity:1}45%{opacity:0}48%{opacity:1}50%{opacity:0}82%,100%{opacity:1}}@media(prefers-reduced-motion:reduce){.off{opacity:0}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style><clipPath id="card"><rect width="480" height="220" rx="10"/></clipPath><g clip-path="url(#card)"><rect width="480" height="220" fill="#d3933a"/>
+<rect y="176" width="480" height="44" fill="#9c6524"/>
+<path d="M388 0v44" stroke="#3b2a3a" stroke-width="3"/>
+<g class="lit"><circle cx="388" cy="70" r="62" fill="#fff1c4" opacity=".35"/><circle cx="388" cy="70" r="40" fill="#fff1c4" opacity=".5"/></g>
+<path d="M378 44h20v12h-20z" fill="#3b2a3a"/><circle cx="388" cy="72" r="18" fill="#6a5a68"/><circle class="lit" cx="388" cy="72" r="18" fill="#fff6dc"/>
+<rect class="off" width="480" height="220" fill="#17193f" opacity=".6"/>
+<rect x="44" y="66" width="76" height="62" rx="8" fill="#f6ead4"/>
+<circle cx="64" cy="88" r="4" fill="#3b2a3a"/><circle cx="64" cy="106" r="4" fill="#3b2a3a"/><rect x="92" y="82" width="16" height="30" rx="3" fill="#d9c6a4"/>
+<rect class="lit" x="94" y="84" width="12" height="13" rx="2" fill="#d9483b"/>
+<path d="M66 97C70 178 150 190 184 172" fill="none" stroke="#2c2032" stroke-width="5" stroke-linecap="round"/>
+<rect x="56" y="82" width="20" height="30" rx="6" fill="#2c2032"/>
+<rect x="184" y="24" width="140" height="174" rx="18" fill="#20223f"/><rect x="193" y="35" width="122" height="152" rx="9" fill="#33376b"/>
+<path d="M200 96H308" stroke="#dcf0ff" stroke-width="2" stroke-dasharray="4 5"/><rect x="206" y="90" width="9" height="52" rx="2" fill="#ffc861"/><rect x="220" y="84" width="9" height="58" rx="2" fill="#ffc861"/><rect x="234" y="108" width="9" height="34" rx="2" fill="#ff7468"/><rect x="248" y="87" width="9" height="55" rx="2" fill="#ffc861"/><rect x="262" y="118" width="9" height="24" rx="2" fill="#ff7468"/><rect x="276" y="94" width="9" height="48" rx="2" fill="#ffc861"/><rect x="290" y="102" width="9" height="40" rx="2" fill="#ff7468"/>
+<path d="M204 160h70M204 172h44" stroke="#8f95cf" stroke-width="5" stroke-linecap="round"/>
+<circle cx="296" cy="54" r="11" fill="#5a5f9c"/><circle class="lit" cx="296" cy="54" r="11" fill="#7fd6a0"/><path d="M298 46l-7 10h5l-2 7 7-10h-5z" fill="#20223f"/>
+<path d="M204 54h52" stroke="#dcf0ff" stroke-width="6" stroke-linecap="round"/></g></svg>

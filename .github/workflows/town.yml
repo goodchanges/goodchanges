@@ -1,4 +1,4 @@
-name: 3D contribution graph
+name: Redraw the contribution town
 
 on:
   schedule: # 18:47 UTC, just after midnight in India
@@ -9,25 +9,25 @@ permissions:
   contents: write
 
 jobs:
-  build:
+  draw:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
 
-      - name: Draw the 3D graph
-        uses: yoshi389111/github-profile-3d-contrib@7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39 # v0.9.3
+      - name: Draw the town
+        run: python3 scripts/town.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          USERNAME: ${{ github.repository_owner }}
+          PROFILE_LOGIN: ${{ github.repository_owner }}
 
-      - name: Save the images
+      - name: Save it
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile-3d-contrib
+          git add art/town-night.svg art/town-day.svg
           if ! git diff --cached --quiet; then
-            git commit -m "chore: refresh 3D contribution graph"
+            git commit -m "chore: redraw contribution town"
             git pull --rebase
             git push
           fi
