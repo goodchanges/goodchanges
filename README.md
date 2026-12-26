@@ -1,71 +1,31 @@
-<div align="center">
+# Ayush Kumar Verma
 
-<h3>
-<code>goodchanges@github ~ $ ./contributions.sh</code>
-</h3>
+Computer science student at Vellore Institute of Technology. I build AI agents and web apps, and I contribute to open source.
 
-<img src="./contrib-heatmap.svg" width="860" alt="GitHub contribution heatmap"/>
+[LinkedIn](https://www.linkedin.com/in/ayush-kumar-verma-bba98131a/)
 
-<br><br>
+## Selected projects
 
-<h3>
-<code>goodchanges@github ~ $ whoami</code>
-</h3>
+- [**Nightjar**](https://github.com/goodchanges/nightjar): Finds flaky pytest tests overnight, proposes a fix, and replays the failures before opening a pull request. [Watch the demo](https://youtu.be/Ofw-AQvysXs)
+- [**LightProof**](https://github.com/goodchanges/lightproof): Turns a charging phone or laptop into a power sensor, so neighbours in Nigeria can record the electricity supply they get. [Try it](https://lightproof-1imi.vercel.app)
+- [**Maatra**](https://github.com/goodchanges/maatra): Teaches Kannada speakers to read Kannada by swapping in its letters one at a time as a story unfolds. [Try it](https://maatra-wheat.vercel.app)
+- [**Rajai Mode**](https://github.com/goodchanges/rajai-mode): Sends a clearly labelled AI notetaker to your meeting and wakes you only when you're needed. [Watch the demo](https://youtu.be/mKM54_Ri1ts)
+- [**Log Kya Kahenge?**](https://github.com/goodchanges/log-kya-kahenge): A browser game about dodging nosy relatives at an Indian wedding, with AI-written replies. [Play it](https://log-kya-kahenge-kappa.vercel.app)
+- [**Campaign Budget Agent**](https://github.com/goodchanges/hackerrank-orchestrate-december26): Recommends which ads to fund and when to hold money back. Placed 99th in HackerRank Orchestrate, December 2026.
 
-<table>
-<tr>
+## Open source
 
-<td valign="top">
-<img src="./avi-ascii.svg" width="370" alt="ASCII portrait"/>
-</td>
+**Merged**
 
-<td valign="top">
-<img src="./info-card.svg" width="490" alt="Profile information card"/>
-</td>
+- **Kestra, Neo4j plugin:** [added TLS and authentication options](https://github.com/kestra-io/plugin-neo4j/pull/242)
+- **Kestra, Couchbase plugin:** [made the polling trigger stop when it is killed](https://github.com/kestra-io/plugin-couchbase/pull/139)
 
-</tr>
-</table>
+**Proposed**
 
-<br>
+- **LiteLLM:** [show errors from the OAuth token endpoint](https://github.com/BerriAI/litellm/pull/42788)
+- **Matplotlib:** [accept pandas Series for violin plot positions and widths](https://github.com/matplotlib/matplotlib/pull/32863)
 
-<h3>
-<code>goodchanges@github ~ $ ls ./open-source</code>
-</h3>
+## Tools I use
 
-<p>
-
-<a href="https://github.com/goodchanges/kestra">
-<img src="https://img.shields.io/badge/Kestra-Open%20Source-161b22?style=for-the-badge"/>
-</a>
-
-<a href="https://github.com/goodchanges/litellm">
-<img src="https://img.shields.io/badge/LiteLLM-Open%20Source-161b22?style=for-the-badge"/>
-</a>
-
-<a href="https://github.com/goodchanges/plugin-neo4j">
-<img src="https://img.shields.io/badge/Neo4j-Plugin-161b22?style=for-the-badge"/>
-</a>
-
-<a href="https://github.com/goodchanges/plugin-couchbase">
-<img src="https://img.shields.io/badge/Couchbase-Plugin-161b22?style=for-the-badge"/>
-</a>
-
-</p>
-
-<br>
-
-<h3>
-<code>goodchanges@github ~ $ ./contact.sh</code>
-</h3>
-
-<p>
-<a href="https://github.com/goodchanges">
-GitHub
-</a>
-&nbsp;•&nbsp;
-<a href="https://github.com/goodchanges/portfolio">
-Portfolio
-</a>
-</p>
-
-</div>
+- **Languages:** Python, TypeScript, Java, C++
+- **Frameworks and platforms:** Next.js, FastAPI, Convex
