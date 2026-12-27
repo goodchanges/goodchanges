@@ -5,7 +5,7 @@ gets a house, and busier days get taller houses. The night version is shown to
 visitors in dark mode and the day version to visitors in light mode.
 
 Usage:
-    python scripts/town.py                 fetch data (needs GITHUB_TOKEN)
+    python scripts/town.py                 fetch data (GITHUB_TOKEN is for the backup)
     python scripts/town.py calendar.json   use a saved GraphQL response
 
 Only the Python standard library is needed.
@@ -14,6 +14,7 @@ Only the Python standard library is needed.
 import json
 import math
 import os
+import re
 import sys
 import urllib.request
 from pathlib import Path
@@ -70,26 +71,66 @@ LETTERS = {
 }
 
 
-def load_calendar():
-    if len(sys.argv) > 1:
-        payload = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-    else:
-        request = urllib.request.Request(
-            "https://api.github.com/graphql",
-            data=json.dumps({"query": QUERY, "variables": {"login": LOGIN}}).encode(),
-            headers={
-                "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
-                "User-Agent": "profile-town",
-            },
-        )
-        with urllib.request.urlopen(request, timeout=30) as response:
-            payload = json.load(response)
+def fetch(request):
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return response.read().decode("utf-8")
+
+
+def parse_public_graph(html):
+    """Read the graph GitHub shows on the profile, in the shape of the API reply."""
+    headline = re.search(r"([\d,]+)\s+contributions?\s+in the last year", html)
+    dates = {}
+    for cell in re.findall(r"<td[^>]*data-date=[^>]*>", html):
+        found = dict(re.findall(r'(id|data-date)="([^"]+)"', cell))
+        if len(found) == 2:
+            dates[found["id"]] = found["data-date"]
+    counts = {}
+    for cell, label in re.findall(r'<tool-tip[^>]*\bfor="([^"]+)"[^>]*>([^<]*)<', html):
+        number = re.match(r"\s*(?:No|([\d,]+)) contribution", label)
+        if cell in dates and number:
+            counts[dates[cell]] = int((number[1] or "0").replace(",", ""))
+    if not headline or len(counts) < 350 or len(counts) != len(dates):
+        raise ValueError(f"unexpected page: {len(counts)} of {len(dates)} days read")
+
+    weeks = []
+    for day in sorted(counts):
+        entry = {"date": day, "contributionCount": counts[day]}
+        if not weeks or weekday(entry) == 0:
+            weeks.append({"contributionDays": []})
+        weeks[-1]["contributionDays"].append(entry)
+    return {"totalContributions": int(headline[1].replace(",", "")), "weeks": weeks}
+
+
+def parse_api_reply(text):
+    payload = json.loads(text)
     if payload.get("errors"):
         raise SystemExit(f"GitHub returned an error: {payload['errors']}")
     calendar = payload["data"]["user"]["contributionsCollection"]["contributionCalendar"]
     if not calendar["weeks"]:
         raise SystemExit("GitHub returned an empty calendar, keeping the old art")
     return calendar
+
+
+def load_calendar():
+    if len(sys.argv) > 1:
+        return parse_api_reply(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    # The API can report a slightly different total from the graph on the
+    # profile page, so use the graph itself and keep the API as a backup.
+    try:
+        return parse_public_graph(fetch(urllib.request.Request(
+            f"https://github.com/users/{LOGIN}/contributions",
+            headers={"User-Agent": "profile-town"},
+        )))
+    except (OSError, ValueError) as problem:
+        print(f"Could not read the public graph ({problem}), using the API")
+    return parse_api_reply(fetch(urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=json.dumps({"query": QUERY, "variables": {"login": LOGIN}}).encode(),
+        headers={
+            "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
+            "User-Agent": "profile-town",
+        },
+    )))
 
 
 def chance(date, salt):
