@@ -17,9 +17,11 @@ import os
 import re
 import sys
 import urllib.request
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 LOGIN = os.environ.get("PROFILE_LOGIN", "goodchanges")
+INDIA = timezone(timedelta(hours=5, minutes=30))
 OUT = Path(__file__).resolve().parent.parent / "art"
 
 QUERY = """query($login:String!){user(login:$login){contributionsCollection{
@@ -76,9 +78,8 @@ def fetch(request):
         return response.read().decode("utf-8")
 
 
-def parse_public_graph(html):
-    """Read the graph GitHub shows on the profile, in the shape of the API reply."""
-    headline = re.search(r"([\d,]+)\s+contributions?\s+in the last year", html)
+def parse_days(html):
+    """Return {date: contributions} for every day drawn on a GitHub graph."""
     dates = {}
     for cell in re.findall(r"<td[^>]*data-date=[^>]*>", html):
         found = dict(re.findall(r'(id|data-date)="([^"]+)"', cell))
@@ -89,8 +90,25 @@ def parse_public_graph(html):
         number = re.match(r"\s*(?:No|([\d,]+)) contribution", label)
         if cell in dates and number:
             counts[dates[cell]] = int((number[1] or "0").replace(",", ""))
-    if not headline or len(counts) < 350 or len(counts) != len(dates):
+    if not counts or len(counts) != len(dates):
         raise ValueError(f"unexpected page: {len(counts)} of {len(dates)} days read")
+    return counts
+
+
+def parse_public_graph(html, today=None, today_html=""):
+    """Read the graph GitHub shows on the profile, in the shape of the API reply.
+
+    The graph ends on today's date in UTC. India is 5.5 hours ahead, so pass
+    today's date there and a page that includes it to add the missing day.
+    """
+    headline = re.search(r"([\d,]+)\s+contributions?\s+in the last year", html)
+    counts = parse_days(html)
+    if not headline or len(counts) < 350:
+        raise ValueError(f"unexpected page: only {len(counts)} days")
+    total = int(headline[1].replace(",", ""))
+    if today and today not in counts:
+        counts[today] = parse_days(today_html).get(today, 0)
+        total += counts[today]
 
     weeks = []
     for day in sorted(counts):
@@ -98,7 +116,7 @@ def parse_public_graph(html):
         if not weeks or weekday(entry) == 0:
             weeks.append({"contributionDays": []})
         weeks[-1]["contributionDays"].append(entry)
-    return {"totalContributions": int(headline[1].replace(",", "")), "weeks": weeks}
+    return {"totalContributions": total, "weeks": weeks}
 
 
 def parse_api_reply(text):
@@ -116,11 +134,15 @@ def load_calendar():
         return parse_api_reply(Path(sys.argv[1]).read_text(encoding="utf-8"))
     # The API can report a slightly different total from the graph on the
     # profile page, so use the graph itself and keep the API as a backup.
+    page = f"https://github.com/users/{LOGIN}/contributions"
+    headers = {"User-Agent": "profile-town"}
+    today = datetime.now(INDIA).date().isoformat()
     try:
-        return parse_public_graph(fetch(urllib.request.Request(
-            f"https://github.com/users/{LOGIN}/contributions",
-            headers={"User-Agent": "profile-town"},
-        )))
+        return parse_public_graph(
+            fetch(urllib.request.Request(page, headers=headers)),
+            today,
+            fetch(urllib.request.Request(f"{page}?to={today}", headers=headers)),
+        )
     except (OSError, ValueError) as problem:
         print(f"Could not read the public graph ({problem}), using the API")
     return parse_api_reply(fetch(urllib.request.Request(
