@@ -1,8 +1,10 @@
 name: Redraw the contribution town
 
 on:
-  schedule: # 18:47 UTC, just after midnight in India
-    - cron: "47 18 * * *"
+  # Every hour, because GitHub can start scheduled runs hours late.
+  # Nothing is saved when the town has not changed.
+  schedule:
+    - cron: "23 * * * *"
   workflow_dispatch:
 
 permissions:
